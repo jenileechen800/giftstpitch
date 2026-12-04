@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>giftspitch — Editorial blue v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.42.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --bg:#F6F2EB; --bg2:#EFE9DF; --card:#FFFDF9; --ink:#1A1714; --muted:#6B645C; --faint:#A39B91;
+  --line:rgba(26,23,20,.10); --line2:rgba(26,23,20,.18);
+  --sky:#4BA3E3; --sky-d:#1F6FAE; --sky-dd:#174F7D; --sky-s:#E2F0FB; --sky-ss:#F0F7FD; --sky-panel:#CFE6F8;
+  --violet:#7A5AF8; --violet-s:#ECE7FE;
+  --green:#2F7A4F; --green-s:#DCEFE2; --amber:#9A6A12; --amber-s:#F7EACB; --rose:#C2416B; --rose-s:#FBE4EC;
+  --serif:"Fraunces",Georgia,serif; --sans:"DM Sans",system-ui,sans-serif; --r:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
+input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-radius:6px}
+.ti{font-size:18px;vertical-align:-3px}
+a{cursor:pointer}
+
+/* reviewer bar */
+.review{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;padding:10px 20px;background:var(--ink);color:#F6F2EB;font-size:13px}
+.seg{display:inline-flex;background:rgba(255,255,255,.08);border-radius:999px;padding:3px}
+.seg button{padding:5px 12px;border-radius:999px;color:#cfc8bf}.seg button.on{background:#F6F2EB;color:var(--ink)}
+
+/* primitives */
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.02em}
+em{font-style:italic}
+.logo{font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:-.02em;display:flex;align-items:center;gap:9px}
+.logo .mark{width:30px;height:30px;border-radius:10px;background:var(--sky);color:#fff;display:grid;place-items:center;transform:rotate(-6deg)}
+.logo .mark .ti{font-size:17px;vertical-align:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:42px;padding:0 20px;border-radius:999px;font-weight:500;transition:transform .1s,background .15s,box-shadow .15s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn.dark{background:var(--ink);color:var(--bg)}.btn.dark:hover{background:#000}
+.btn.sky{background:var(--sky);color:#fff;box-shadow:0 4px 14px rgba(75,163,227,.35)}.btn.sky:hover{background:#3592D6}
+.btn.line{border:1px solid var(--line2);background:var(--card)}.btn.line:hover{background:#fff;border-color:var(--ink)}
+.btn.ghost{color:var(--muted)}.btn.ghost:hover{color:var(--ink);background:rgba(26,23,20,.05)}
+.btn.sm{height:34px;padding:0 14px;font-size:13px}.btn.block{width:100%}
+.btn.icon{width:38px;padding:0}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;padding:3px 10px;border-radius:999px;background:rgba(26,23,20,.06);color:var(--muted);white-space:nowrap}
+.pill.g{background:var(--green-s);color:var(--green)}.pill.a{background:var(--amber-s);color:var(--amber)}
+.pill.b{background:var(--sky-s);color:var(--sky-d)}.pill.v{background:var(--violet-s);color:var(--violet)}.pill.r{background:var(--rose-s);color:var(--rose)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
+.muted{color:var(--muted)}.faint{color:var(--faint)}
+.field label{display:block;font-size:13px;font-weight:500;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line2);background:#fff;outline:none;transition:.15s}
+.field textarea{height:auto;padding:12px 14px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--sky);box-shadow:0 0 0 4px var(--sky-s)}
+.field .hint{font-size:12px;color:var(--muted);margin-top:6px}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;flex:none}
+.search{display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--card);min-width:220px}
+.search input{border:none;outline:none;background:none;flex:1}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--sky);display:inline-block}
+.check{width:18px;height:18px;border-radius:6px;border:1.5px solid var(--line2);display:grid;place-items:center;background:#fff;flex:none}
+.check.on{background:var(--ink);border-color:var(--ink);color:#fff}.check .ti{font-size:13px;vertical-align:0}
+
+/* ---------- sign in ---------- */
+.auth{min-height:calc(100vh - 46px);display:grid;grid-template-columns:1.15fr 1fr}
+.auth-art{padding:48px 56px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.auth-art.people{background:var(--sky-panel);color:var(--ink)}
+.auth-art.teams{background:var(--ink);color:var(--bg)}
+.auth-art .ring{position:absolute;border-radius:50%;border:1px solid currentColor;opacity:.12;pointer-events:none}
+.auth-art h1{font-size:62px;line-height:1;max-width:520px;margin-top:24px}
+.auth-art.people h1 em{color:var(--sky-d)}.auth-art.teams h1 em{color:var(--sky)}
+.auth-art p{max-width:400px;opacity:.8;font-size:17px;margin-top:20px}
+.stack{position:relative;height:230px}
+.gcard{position:absolute;width:220px;padding:16px;border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 24px 48px rgba(23,79,125,.16)}
+.gcard .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:10px}.gcard .ic .ti{font-size:22px;vertical-align:0}
+.proof{display:flex;align-items:center;gap:12px;font-size:13px}
+.proof .faces{display:flex}.proof .faces .av{border:2px solid var(--sky-panel);margin-left:-8px;width:30px;height:30px;font-size:11px}
+.auth-art.teams .proof .faces .av{border-color:var(--ink)}
+.auth-form{display:flex;align-items:center;justify-content:center;padding:48px}
+.auth-form .inner{width:100%;max-width:370px}
+.auth-form h2{font-size:34px;margin:22px 0 6px}
+.or{display:flex;align-items:center;gap:12px;color:var(--faint);font-size:12px;margin:18px 0}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* ---------- people ---------- */
+.topnav{position:sticky;top:46px;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 40px;border-bottom:1px solid var(--line);background:rgba(246,242,235,.88);backdrop-filter:blur(12px)}
+.tabs{display:flex;gap:4px;background:rgba(26,23,20,.05);padding:4px;border-radius:999px}
+.tabs button{padding:7px 16px;border-radius:999px;color:var(--muted);font-weight:500;display:flex;align-items:center}
+.tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.count{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--sky);color:#fff;font-size:11px;margin-left:6px}
+.bell{position:relative}.bell .dot{position:absolute;top:8px;right:9px;border:2px solid var(--bg)}
+.page{max-width:1120px;margin:0 auto;padding:40px}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:26px;flex-wrap:wrap}
+.hero h1{font-size:48px;line-height:1.04}
+.hero h1 em{color:var(--sky-d)}
+.summary{display:flex;gap:28px}
+.summary div b{display:block;font-family:var(--serif);font-size:28px;font-weight:400;line-height:1.1}
+.summary div span{font-size:12px;color:var(--muted)}
+.toolbar{display:flex;align-items:center;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.chipbtn{height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);font-size:13px;font-weight:500;color:var(--muted);background:var(--card)}
+.chipbtn:hover{color:var(--ink)}.chipbtn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.offers{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.offer{overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.offer:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(26,23,20,.08)}
+.offer .vis{height:160px;display:grid;place-items:center;position:relative;overflow:hidden}
+.offer .vis .big{font-size:68px;vertical-align:0;transition:transform .35s}
+.offer:hover .vis .big{transform:scale(1.08) rotate(-4deg)}
+.offer .vis .val{position:absolute;top:12px;right:12px;background:var(--card);padding:4px 11px;border-radius:999px;font-weight:600;font-size:13px}
+.offer .vis .urgent{position:absolute;top:12px;left:12px}
+.offer .body{padding:16px 16px 12px;flex:1;display:flex;flex-direction:column;gap:6px}
+.offer .from{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+.offer .from i{width:18px;height:18px;border-radius:5px;display:inline-grid;place-items:center;color:#fff;font-style:normal;font-size:10px;font-weight:700}
+.offer h3{font-size:21px;line-height:1.15}
+.offer .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.why{font-size:12px;color:var(--muted);margin-top:auto;padding-top:10px;display:flex;gap:6px;align-items:flex-start}
+.why .ti{font-size:15px;color:var(--sky-d)}
+.offer .acts{display:flex;gap:8px;padding:0 16px 16px}.offer .acts .btn{flex:1}
+.empty{text-align:center;padding:64px 20px;border:1.5px dashed var(--line2);border-radius:var(--r)}
+.empty .ic{width:64px;height:64px;border-radius:20px;background:var(--sky-s);color:var(--sky-d);display:grid;place-items:center;margin:0 auto 16px}.empty .ic .ti{font-size:30px;vertical-align:0}
+.empty h3{font-size:26px;margin-bottom:6px}
+
+.split{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+.stat{padding:18px}.stat .n{font-family:var(--serif);font-size:34px;line-height:1.1;margin-top:4px}
+.timeline{position:relative;padding-left:28px}
+.timeline:before{content:"";position:absolute;left:10px;top:8px;bottom:8px;width:1.5px;background:var(--line2)}
+.tl{position:relative;margin-bottom:14px}
+.tl .node{position:absolute;left:-28px;top:18px;width:22px;height:22px;border-radius:50%;background:var(--card);border:1.5px solid var(--line2);display:grid;place-items:center}
+.tl .node.done{background:var(--green);border-color:var(--green);color:#fff}.tl .node.up{background:var(--sky);border-color:var(--sky);color:#fff}
+.tl .node .ti{font-size:12px;vertical-align:0}
+.tl .card{padding:14px 18px;display:flex;align-items:center;gap:14px}
+.thumb{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}.thumb .ti{font-size:22px;vertical-align:0}
+.steps{display:flex;gap:4px;margin-top:6px}.steps i{height:4px;flex:1;border-radius:2px;background:var(--line)}.steps i.on{background:var(--sky)}
+.prefs .chip{cursor:pointer}
+.toggle{width:40px;height:24px;border-radius:12px;background:var(--line2);position:relative;transition:.2s;flex:none}
+.toggle:after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.toggle.on{background:var(--sky)}.toggle.on:after{left:19px}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}.setrow+.setrow{border-top:1px solid var(--line)}
+
+/* modal */
+.scrim{position:fixed;inset:0;background:rgba(26,23,20,.45);display:grid;place-items:center;z-index:60;padding:20px;animation:fade .15s}
+.modal{width:100%;max-width:520px;background:var(--card);border-radius:22px;animation:pop .22s;overflow:hidden}
+.modal .mtop{padding:24px 26px;display:flex;gap:14px;align-items:center;background:var(--sky-ss);border-bottom:1px solid var(--line)}
+.modal .mbody{padding:22px 26px}
+.modal .mfoot{padding:16px 26px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:space-between;align-items:center}
+@keyframes fade{from{opacity:0}}@keyframes pop{from{transform:translateY(12px) scale(.98);opacity:0}}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0 18px}
+.day{padding:10px 4px;border-radius:12px;border:1px solid var(--line2);text-align:center;background:#fff}
+.day span{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.day b{font-family:var(--serif);font-size:22px;font-weight:400}
+.day.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.day.on span{color:#bdb5aa}
+.day:disabled{opacity:.35;cursor:not-allowed}
+.times{display:flex;gap:8px;flex-wrap:wrap}
+.time{padding:8px 14px;border-radius:999px;border:1px solid var(--line2);font-size:13px;font-weight:500;background:#fff}
+.time.on{background:var(--sky);color:#fff;border-color:var(--sky)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 10px 10px 18px;border-radius:999px;display:flex;align-items:center;gap:12px;z-index:70;animation:pop .2s;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.toast .ti{color:var(--sky)}
+.toast button{color:var(--sky);font-weight:600;padding:4px 10px;border-radius:999px}.toast button:hover{background:rgba(255,255,255,.1)}
+
+/* ---------- teams ---------- */
+.shell{display:grid;grid-template-columns:248px 1fr;min-height:calc(100vh - 46px)}
+.side{border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:20px;background:var(--bg2);position:sticky;top:46px;height:calc(100vh - 46px)}
+.ws{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.ws .lg{width:32px;height:32px;border-radius:9px;background:var(--sky);color:#fff;display:grid;place-items:center;font-weight:600}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;color:var(--muted);font-weight:500;text-align:left}
+.nav button:hover{background:rgba(26,23,20,.04);color:var(--ink)}
+.nav button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.nav button.on .ti{color:var(--sky-d)}
+.nav .n{margin-left:auto;font-size:12px;color:var(--faint)}
+.budget{padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.budget .track{height:6px;border-radius:3px;background:var(--line);margin:10px 0 6px;overflow:hidden}.budget .fill{height:100%;background:var(--sky);border-radius:3px}
+.side .me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:8px}
+.main{padding:32px 44px;max-width:1200px;width:100%}
+.mhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.mhead h1{font-size:38px;line-height:1.08}
+.mhead h1 em{color:var(--sky-d)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.kpi{padding:18px}.kpi .n{font-family:var(--serif);font-size:34px;margin-top:2px;line-height:1.15}
+.kpi .d{font-size:12px;margin-top:4px;display:flex;align-items:center;gap:4px}.kpi .d.up{color:var(--green)}
+.chart{padding:22px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:170px;margin-top:18px;padding-bottom:22px;position:relative}
+.bars .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;position:relative}
+.bars .stack{width:100%;max-width:38px;display:flex;flex-direction:column-reverse;border-radius:8px;overflow:hidden;height:auto}
+.bars .stack i{display:block}
+.bars .lbl{position:absolute;bottom:-22px;font-size:11px;color:var(--faint)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted)}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.rows .row{display:flex;align-items:center;gap:14px;padding:13px 18px}.rows .row+.row{border-top:1px solid var(--line)}
+.rows .grow{flex:1;min-width:0}.rows .t{font-weight:500}.rows .s{font-size:13px;color:var(--muted)}
+
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tier{padding:22px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden}
+.tier:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--tc)}
+.tier .top{display:flex;justify-content:space-between;align-items:flex-start}
+.tier .num{font-family:var(--serif);font-size:44px;line-height:1;color:var(--tc)}
+.tier .lbl{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.reach{display:flex;align-items:center;gap:10px}
+.reach .track{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.reach .fill{height:100%;background:var(--tc);border-radius:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;padding:4px 11px;border-radius:999px;border:1px solid var(--line2);background:var(--card);transition:.12s}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.giftbox{border-radius:14px;padding:12px;display:flex;align-items:center;gap:12px}
+.arrow{display:flex;align-items:center;gap:8px;color:var(--faint);font-size:12px}.arrow:before,.arrow:after{content:"";flex:1;height:1px;background:var(--line2)}
+.tperf{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding-top:14px;border-top:1px solid var(--line)}
+.tperf b{display:block;font-family:var(--serif);font-size:20px;font-weight:400}.tperf span{font-size:11.5px;color:var(--muted)}
+.tier.add{border:1.5px dashed var(--line2);background:transparent;align-items:center;justify-content:center;text-align:center;color:var(--muted);min-height:460px}
+.tier.add:before{display:none}
+.tier.add .plus{width:52px;height:52px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center}.tier.add .plus .ti{font-size:24px;vertical-align:0}
+.tier.add:hover{border-color:var(--sky);color:var(--ink)}
+
+.table{overflow:hidden}
+.tr{display:grid;align-items:center;gap:14px;padding:13px 20px}
+.tr+.tr{border-top:1px solid var(--line)}
+.tr.th{font-size:11.5px;font-weight:600;color:var(--faint);letter-spacing:.06em;text-transform:uppercase;background:rgba(26,23,20,.02)}
+.tr.sel{background:var(--sky-ss)}
+.m-cols{grid-template-columns:28px 2.2fr 1.4fr 1.2fr 130px}
+.s-cols{grid-template-columns:2fr 1.6fr 90px 1.6fr 110px}
+.who{display:flex;align-items:center;gap:12px;min-width:0}
+.who .nm{font-weight:500}.who .sb{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.score{display:flex;align-items:center;gap:10px}
+.score .track{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden;max-width:110px}.score .fill{height:100%;background:var(--sky);border-radius:3px}
+.sent{color:var(--green);font-weight:500;font-size:13px;display:flex;align-items:center;gap:4px;justify-content:flex-end}
+.bulk{position:sticky;bottom:20px;margin-top:16px;display:flex;align-items:center;gap:14px;padding:10px 10px 10px 20px;border-radius:999px;background:var(--ink);color:var(--bg);box-shadow:0 16px 40px rgba(0,0,0,.2);animation:pop .2s}
+.bulk .sp{flex:1}
+.progress{display:flex;gap:3px;align-items:center}
+.progress i{width:18px;height:5px;border-radius:3px;background:var(--line)}.progress i.on{background:var(--sky)}.progress i.g{background:var(--green)}
+
+/* drawer */
+.drawer-scrim{position:fixed;inset:0;background:rgba(26,23,20,.35);z-index:60;animation:fade .15s}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(540px,100%);background:var(--card);z-index:61;display:flex;flex-direction:column;animation:slide .24s ease-out;box-shadow:-20px 0 50px rgba(0,0,0,.1)}
+@keyframes slide{from{transform:translateX(40px);opacity:0}}
+.drawer header{padding:22px 26px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.drawer .dbody{padding:22px 26px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:22px}
+.drawer footer{padding:16px 26px;border-top:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.drawer h4{font-size:13px;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.drawer .chip{cursor:pointer}.drawer .chip:hover{border-color:var(--ink)}
+.livereach{padding:14px 16px;border-radius:14px;background:var(--sky-ss);border:1px solid var(--sky-s);display:flex;align-items:center;gap:12px}
+.livereach b{font-family:var(--serif);font-size:26px;font-weight:400;color:var(--sky-dd)}
+
+@media (max-width:960px){
+  .auth{grid-template-columns:1fr}.auth-art{min-height:420px}.auth-art h1{font-size:44px}
+  .shell{grid-template-columns:1fr}.side{display:none}
+  .tiers,.kpis{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}
+  .topnav,.page,.main{padding-left:20px;padding-right:20px}
+  .m-cols,.s-cols{grid-template-columns:1fr auto}.tr>:not(:first-child):not(:last-child){display:none}
+  .m-cols>:first-child{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="review">
+  <b>Mockup</b>
+  <div class="seg" id="side"><button data-s="people" class="on">People</button><button data-s="teams">Teams</button></div>
+  <div class="seg" id="stage"><button data-g="auth" class="on">Sign in</button><button data-g="app">Signed in</button></div>
+  <span style="margin-left:auto;opacity:.6">giftspitch · editorial blue v2</span>
+</div>
+
+<div id="root"></div>
+<div id="overlay"></div>
+
+<script>
+/* ================= data ================= */
+const V = { side:'people', stage:'auth', pTab:'offers', tTab:'overview', filter:'all', mTier:1, q:'', sel:{}, sent:{}, sFilter:'all',
+            booking:null, day:0, time:null, editTier:null, draft:null, prefs:{Tech:1,Coffee:1,Books:1,Outdoors:0,Home:0,Wellness:0} };
+
+const OFFERS = [
+  {id:1, co:'Northwind', coC:'#4BA3E3', item:'Sony WH-1000XM6', val:349, min:30, days:2, ic:'headphones', bg:'#E2F0FB', fg:'#1F6FAE', why:'You fit their Tier 1: product leaders at companies with 1,000+ people'},
+  {id:2, co:'Lattice Cloud', coC:'#7A5AF8', item:'Kindle Paperwhite', val:160, min:25, days:10, ic:'book-2', bg:'#ECE7FE', fg:'#7A5AF8', why:'Matched on function and seniority'},
+  {id:3, co:'Fieldnote', coC:'#9A6A12', item:'Blue Bottle, 3 months', val:75, min:30, days:14, ic:'coffee', bg:'#F7EACB', fg:'#9A6A12', why:'Matched on your role and your coffee preference'},
+  {id:4, co:'Beacon Security', coC:'#2F7A4F', item:'Yeti Rambler set', val:45, min:20, days:21, ic:'cup', bg:'#DCEFE2', fg:'#2F7A4F', why:'Matched on your industry'},
+];
+const HIST = [
+  {co:'Orbit CRM', item:'Anker power bank', val:60, date:'Oct 14', step:3, ic:'battery-charging', bg:'#DCEFE2', fg:'#2F7A4F'},
+  {co:'Tessera', item:'Moleskine notebook set', val:35, date:'Sep 3', step:3, ic:'notebook', bg:'#F7EACB', fg:'#9A6A12'},
+];
+const STEPS = ['Booked','Demo done','Shipped','Delivered'];
+const DAYS = [['Mon','30',['9:00 AM','1:00 PM']],['Tue','1',['10:00 AM','11:30 AM','3:00 PM']],['Wed','2',['2:30 PM','4:00 PM']],['Thu','3',['11:00 AM']],['Fri','4',[]]];
+
+const TC = ['#4BA3E3','#7A5AF8','#2F7A4F'];
+const TIERS = [
+  {name:'Product leaders', who:['Product','Director','VP','1,001-5,000','5,000+','SaaS','Fintech','North America'], reach:142,
+   gift:{name:'Sony WH-1000XM6', val:349, ic:'headphones', bg:'#E2F0FB', fg:'#1F6FAE'}, perf:[9,7,'78%']},
+  {name:'Hands-on PMs', who:['Product','Engineering','Manager','201-1,000','SaaS'], reach:418,
+   gift:{name:'Blue Bottle box + Yeti tumbler', val:110, ic:'coffee', bg:'#ECE7FE', fg:'#7A5AF8'}, perf:[15,7,'47%']},
+];
+const OPT = {
+  'Function':['Product','Engineering','Sales','Marketing','Operations','Finance'],
+  'Seniority':['Individual contributor','Manager','Director','VP','C-level'],
+  'Company size':['1-50','51-200','201-1,000','1,001-5,000','5,000+'],
+  'Vertical':['SaaS','Fintech','Healthcare','Retail','Manufacturing','Media'],
+  'Geography':['North America','Europe','APAC','LATAM'],
+};
+const POOL = [
+  {n:'Daniel Wu',t:'VP of Product',c:'Fabrikam',tier:1,s:96},{n:'Sofia Alvarez',t:'Director of Product',c:'Contoso',tier:1,s:91},
+  {n:'Ben Carter',t:'Head of Product',c:'Initech',tier:1,s:88},{n:'Rachel Kim',t:'VP of Product',c:'Globex',tier:1,s:85},
+  {n:'Jordan Lee',t:'Senior PM',c:'Contoso',tier:2,s:90},{n:'Aisha Khan',t:'Product Manager',c:'Hooli',tier:2,s:87},
+  {n:'Luis Romero',t:'Engineering Manager',c:'Umbrella',tier:2,s:82},{n:'Nina Patel',t:'Product Manager',c:'Vandelay',tier:2,s:79},
+];
+const PAST = [
+  {who:'Priya Nair',role:'VP of Product · Fabrikam',gift:'Sony WH-1000XM6',t:1,date:'Nov 18',st:3,label:'Demo done'},
+  {who:'Marcus Chen',role:'Director of Product · Contoso',gift:'Sony WH-1000XM6',t:1,date:'Nov 15',st:2,label:'Booked · Dec 2'},
+  {who:'Elena Garcia',role:'Product Manager · Globex',gift:'Blue Bottle box',t:2,date:'Nov 9',st:1,label:'Awaiting reply'},
+  {who:'Omar Haddad',role:'Senior PM · Stark',gift:'Blue Bottle box',t:2,date:'Nov 2',st:0,label:'Declined'},
+];
+const WEEKS = [['Oct 27',4,1],['Nov 3',5,2],['Nov 10',6,3],['Nov 17',4,3],['Nov 24',5,5]];
+
+/* ================= helpers ================= */
+const AV = ['#E2F0FB:#1F6FAE','#ECE7FE:#7A5AF8','#DCEFE2:#2F7A4F','#F7EACB:#9A6A12','#FBE4EC:#C2416B'];
+const av = (n,sz)=>{const [b,f]=AV[[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%5].split(':');return `<div class="av" style="background:${b};color:${f}${sz?`;width:${sz}px;height:${sz}px`:''}">${n.split(' ').map(w=>w[0]).join('')}</div>`};
+const ic = (n,s)=>`<i class="ti ti-${n}"${s?` style="font-size:${s}px"`:''}></i>`;
+const logo = `<div class="logo"><span class="mark">${ic('gift')}</span>giftspitch</div>`;
+const money = n=>'$'+n.toLocaleString();
+const exp = d=> d<=3?`<span class="pill r">${ic('flame',13)} ${d} days left</span>`:`<span class="pill">Expires in ${d<14?d+' days':Math.round(d/7)+' weeks'}</span>`;
+
+/* ================= sign in ================= */
+function auth(){
+  const p = V.side==='people';
+  return `<div class="auth">
+    <section class="auth-art ${p?'people':'teams'}">
+      <div class="ring" style="width:520px;height:520px;right:-180px;top:-160px"></div>
+      <div class="ring" style="width:340px;height:340px;right:-90px;top:-70px"></div>
+      <div>${logo}
+        <h1>${p?'Give 30 minutes.<br><em>Get a real gift.</em>':'Gifts that book<br><em>the right meetings.</em>'}</h1>
+        <p>${p?'Companies that want your eyes on their product send you something good. Book a short demo and the gift ships after.':'Define who you want to reach, pick a gift for each tier, and fill your calendar with demos that fit.'}</p>
+      </div>
+      <div class="stack">
+        ${p?`
+        <div class="gcard" style="left:0;top:50px;transform:rotate(-6deg)"><div class="ic" style="background:#ECE7FE;color:#7A5AF8">${ic('book-2')}</div><b>Kindle Paperwhite</b><div class="muted" style="font-size:12px">Lattice Cloud · 25 min</div></div>
+        <div class="gcard" style="left:180px;top:0;transform:rotate(4deg)"><div class="ic" style="background:#E2F0FB;color:#1F6FAE">${ic('headphones')}</div><b>Sony WH-1000XM6</b><div class="muted" style="font-size:12px">Northwind · 30 min</div><div style="margin-top:10px"><span class="pill g">${ic('check',13)} Booked Tue 10 AM</span></div></div>`
+        :`
+        <div class="gcard" style="left:0;top:10px;width:270px"><div class="eyebrow" style="margin-bottom:6px">This month</div><div style="font-family:var(--serif);font-size:36px">14 demos</div><div style="font-size:12px;color:var(--green)">${ic('trending-up',14)} 58% accept rate vs. 3% cold email</div></div>
+        <div class="gcard" style="left:240px;top:110px;transform:rotate(3deg)"><div style="display:flex;gap:10px;align-items:center">${av('Daniel Wu')}<div><b style="font-size:13px">Daniel Wu accepted</b><div class="muted" style="font-size:12px">Tue 10 AM · Sony XM6</div></div></div></div>`}
+      </div>
+      <div class="proof"><div class="faces" style="margin-left:8px">${['Priya Nair','Marcus Chen','Aisha Khan','Ben Carter'].map(n=>av(n)).join('')}</div>
+        <span>${p?'<b>12,400</b> people got gifts this year':'Trusted by <b>200+</b> B2B teams'}</span></div>
+    </section>
+    <section class="auth-form"><div class="inner">
+      <span class="pill ${p?'b':''}">${ic(p?'user':'building',13)} ${p?'For people':'For teams'}</span>
+      <h2>${p?'Welcome back':'Sign in to your workspace'}</h2>
+      <p class="muted">${p?'See the gifts waiting for you.':'Pick up where your team left off.'}</p>
+      <div style="display:flex;flex-direction:column;gap:14px;margin-top:26px">
+        <button class="btn line block">${ic(p?'brand-google':'key')} ${p?'Continue with Google':'Continue with SSO'}</button>
+        <div class="or" style="margin:4px 0">or with email</div>
+        <div class="field"><label>${p?'Email':'Work email'}</label><input value="${p?'jordan.lee@contoso.com':'maya@northwind.com'}"></div>
+        <div class="field"><label style="display:flex;justify-content:space-between">Password <a class="muted" style="font-weight:400">Forgot?</a></label><input type="password" value="password123"></div>
+        <button class="btn ${p?'sky':'dark'} block" data-act="signin">Sign in ${ic('arrow-right')}</button>
+      </div>
+      <p class="muted" style="margin-top:28px;font-size:13px">${p?'New here? <a style="color:var(--ink);font-weight:500">Create an account</a>':'No workspace yet? <a style="color:var(--ink);font-weight:500">Request access</a>'}</p>
+      <p class="muted" style="margin-top:6px;font-size:13px">${p?'Sending gifts?':'Looking for gifts?'} <a data-act="swap" style="color:var(--sky-d);font-weight:500">${p?'Teams sign in →':'People sign in →'}</a></p>
+    </div></section>
+  </div>`;
+}
+
+/* ================= people ================= */
+function people(){
+  const tabs = [['offers','Offers',OFFERS.length],['history','My gifts'],['profile','Profile']];
+  const body = {offers:pOffers,history:pHistory,profile:pProfile}[V.pTab]();
+  return `<header class="topnav">${logo}
+    <nav class="tabs">${tabs.map(([k,l,c])=>`<button data-ptab="${k}" class="${V.pTab===k?'on':''}">${l}${c?`<span class="count">${c}</span>`:''}</button>`).join('')}</nav>
+    <div style="display:flex;align-items:center;gap:8px"><button class="btn ghost icon bell" data-toast="No new notifications">${ic('bell')}<span class="dot"></span></button>${av('Jordan Lee')}<button class="btn ghost sm" data-act="signout">Sign out</button></div>
+  </header>
+  <main class="page">${body}</main>`;
+}
+function pOffers(){
+  const total = OFFERS.reduce((a,o)=>a+o.val,0);
+  let list = [...OFFERS];
+  if(V.filter==='soon') list = list.filter(o=>o.days<=7);
+  if(V.filter==='value') list.sort((a,b)=>b.val-a.val);
+  if(V.filter==='quick') list = list.filter(o=>o.min<=25);
+  const head = `<div class="hero"><div><div class="eyebrow">Good morning, Jordan</div>
+      <h1 style="margin-top:8px">${OFFERS.length?`${OFFERS.length} gifts worth <em>${money(total)}</em><br>are waiting for you.`:`You're <em>all caught up.</em>`}</h1></div>
+      <div class="summary"><div><b>${HIST.length}</b><span>demos taken</span></div><div><b>${money(HIST.reduce((a,h)=>a+h.val,0))}</b><span>earned so far</span></div></div></div>`;
+  if(!OFFERS.length) return head + `<div class="empty"><div class="ic">${ic('gift')}</div><h3>No open offers right now</h3><p class="muted">New gifts land here when companies match your profile. Keeping it up to date helps.</p><button class="btn line" style="margin-top:16px" data-ptab="profile">Update profile</button></div>`;
+  const f = [['all','All'],['soon','Expiring soon'],['value','Highest value'],['quick','25 min or less']];
+  return head + `<div class="toolbar">${f.map(([k,l])=>`<button class="chipbtn ${V.filter===k?'on':''}" data-filter="${k}">${l}</button>`).join('')}
+      <span class="muted" style="margin-left:auto;font-size:13px">Book a short demo, the gift ships after the call.</span></div>
+    ${list.length?`<div class="offers">${list.map(o=>`
+    <article class="card offer">
+      <div class="vis" style="background:${o.bg};color:${o.fg}">${ic(o.ic).replace('class="ti','class="big ti')}<span class="val">${money(o.val)}</span>${o.days<=3?`<span class="urgent pill r" style="background:#fff">${ic('flame',13)} Ends soon</span>`:''}</div>
+      <div class="body">
+        <div class="from"><i style="background:${o.coC}">${o.co[0]}</i>${o.co}</div>
+        <h3>${o.item}</h3>
+        <div class="meta"><span class="pill">${ic('clock',13)} ${o.min} min demo</span>${exp(o.days)}</div>
+        <div class="why">${ic('sparkles')}<span>${o.why}</span></div>
+      </div>
+      <div class="acts"><button class="btn line sm" data-pass="${o.id}">Pass</button><button class="btn sky sm" data-book="${o.id}">Book demo</button></div>
+    </article>`).join('')}</div>`:`<div class="empty"><h3>Nothing matches this filter</h3><button class="btn line" style="margin-top:12px" data-filter="all">Show all offers</button></div>`}`;
+}
+function pHistory(){
+  const tot = HIST.reduce((a,x)=>a+x.val,0);
+  return `<div class="hero"><div><div class="eyebrow">My gifts</div><h1 style="margin-top:8px">You've earned <em>${money(tot)}</em><br>in gifts so far.</h1></div></div>
+  <div class="stat-row">
+    <div class="card stat"><div class="muted">Demos taken</div><div class="n">${HIST.filter(h=>h.step>=1).length}</div></div>
+    <div class="card stat"><div class="muted">Gifts delivered</div><div class="n">${HIST.filter(h=>h.step===3).length}</div></div>
+    <div class="card stat"><div class="muted">Time invested</div><div class="n">${HIST.length*30} min</div></div>
+  </div>
+  <div class="timeline">${HIST.map(h=>`<div class="tl"><div class="node ${h.step===3?'done':h.step===0?'up':''}">${ic(h.step===3?'check':h.step===0?'calendar':'truck')}</div>
+    <div class="card"><div class="thumb" style="background:${h.bg};color:${h.fg}">${ic(h.ic)}</div>
+      <div style="flex:1;min-width:0"><div style="font-weight:500">${h.item}</div><div class="muted" style="font-size:13px">${h.co} · ${h.date}</div>
+      <div class="steps" style="max-width:220px">${STEPS.map((s,i)=>`<i class="${i<=h.step?'on':''}" title="${s}"></i>`).join('')}</div></div>
+      <div style="text-align:right"><div style="font-weight:600">${money(h.val)}</div><span class="pill ${h.step===3?'g':'b'}" style="margin-top:4px">${STEPS[h.step]}</span></div></div></div>`).join('')}</div>`;
+}
+function pProfile(){
+  return `<div class="hero"><div><div class="eyebrow">Profile</div><h1 style="margin-top:8px">Better details,<br><em>better gifts.</em></h1></div>
+    <div class="card" style="padding:14px 18px;display:flex;gap:14px;align-items:center"><div style="font-family:var(--serif);font-size:30px;color:var(--sky-d)">85%</div><div style="font-size:13px"><b>Profile strength</b><div class="muted">Add your availability to reach 100%</div></div></div></div>
+  <div class="split">
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="card" style="padding:24px;display:flex;flex-direction:column;gap:16px">
+        <h3 style="font-size:22px">About you</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <div class="field"><label>Current role</label><input value="Senior product manager"></div>
+          <div class="field"><label>Company</label><input value="Contoso"></div>
+        </div>
+        <div class="field"><label>Work email</label><input value="jordan.lee@contoso.com"><p class="hint" style="color:var(--green)">${ic('circle-check',14)} Verified · used to confirm where you work</p></div>
+      </div>
+      <div class="card prefs" style="padding:24px;display:flex;flex-direction:column;gap:14px">
+        <div><h3 style="font-size:22px">Gifts you'd like</h3><p class="muted" style="font-size:13px">Companies see these when picking what to send you.</p></div>
+        <div class="chips">${Object.keys(V.prefs).map(k=>`<button class="chip ${V.prefs[k]?'on':''}" data-pref="${k}">${V.prefs[k]?ic('check',13)+' ':''}${k}</button>`).join('')}</div>
+      </div>
+      <div class="card" style="padding:24px;display:flex;flex-direction:column;gap:14px">
+        <h3 style="font-size:22px">Password</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <div class="field"><label>New password</label><input type="password" placeholder="At least 8 characters"></div>
+          <div class="field"><label>Confirm password</label><input type="password" placeholder="Repeat password"></div>
+        </div>
+      </div>
+      <div><button class="btn dark" data-toast="Profile saved">Save changes</button></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="card" style="padding:22px">
+        <div class="eyebrow">Ships to</div>
+        <p style="margin-top:8px">Jordan Lee<br>1 Market St, Apt 4<br>San Francisco, CA 94105</p>
+        <button class="btn line sm" style="margin-top:14px">${ic('pencil',15)} Edit address</button>
+      </div>
+      <div class="card" style="padding:8px 22px">
+        <div class="setrow"><div><b style="font-weight:500">Email me new offers</b><div class="muted" style="font-size:12px">At most once a day</div></div><button class="toggle on" data-tog></button></div>
+        <div class="setrow"><div><b style="font-weight:500">Pause offers</b><div class="muted" style="font-size:12px">Hide me from companies</div></div><button class="toggle" data-tog></button></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ================= teams ================= */
+function teams(){
+  const nav = [['overview','layout-dashboard','Overview'],['tiers','stack-2','Tiers & gifts',TIERS.length],['matches','users','Matches',POOL.filter(p=>!V.sent[p.n]).length],['sent','send','Sent gifts',PAST.length]];
+  const views = {overview:tOverview,tiers:tTiers,matches:tMatches,sent:tSent};
+  return `<div class="shell">
+    <aside class="side">${logo}
+      <div class="ws"><div class="lg">N</div><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:13px">Northwind Analytics</div><div class="muted" style="font-size:12px">Growth team · 3 seats</div></div>${ic('selector')}</div>
+      <nav class="nav">${nav.map(([k,i,l,n])=>`<button data-ttab="${k}" class="${V.tTab===k?'on':''}">${ic(i)}${l}${n!=null?`<span class="n">${n}</span>`:''}</button>`).join('')}</nav>
+      <div class="budget"><div style="display:flex;justify-content:space-between;font-size:13px"><b style="font-weight:500">November budget</b><span class="muted">78%</span></div>
+        <div class="track"><div class="fill" style="width:78%"></div></div><div class="muted" style="font-size:12px">$2,331 of $3,000 used</div></div>
+      <div class="me">${av('Maya Rodriguez')}<div style="flex:1"><div style="font-weight:500;font-size:13px">Maya Rodriguez</div><div class="muted" style="font-size:12px">Head of growth</div></div><button class="btn ghost icon" data-act="signout" title="Sign out">${ic('logout')}</button></div>
+    </aside>
+    <main class="main">${views[V.tTab]()}</main>
+  </div>`;
+}
+function tOverview(){
+  const max = Math.max(...WEEKS.map(w=>w[1]+w[2]));
+  return `<div class="mhead"><div><div class="eyebrow">Overview · last 30 days</div><h1>Good morning, Maya.<br><em>3 demos</em> this week.</h1></div>
+    <div style="display:flex;gap:8px"><button class="btn line">${ic('download')} Export</button><button class="btn sky" data-ttab="matches">${ic('send')} Send gifts</button></div></div>
+  <div class="kpis">
+    <div class="card kpi"><div class="muted">Gifts sent</div><div class="n">24</div><div class="d up">${ic('arrow-up-right',14)} 6 more than last month</div></div>
+    <div class="card kpi"><div class="muted">Demos booked</div><div class="n">14</div><div class="d up">${ic('arrow-up-right',14)} 58% accept rate</div></div>
+    <div class="card kpi"><div class="muted">Show rate</div><div class="n">79%</div><div class="d muted">11 of 14 attended</div></div>
+    <div class="card kpi"><div class="muted">Cost per demo</div><div class="n">$212</div><div class="d up">${ic('arrow-down-right',14)} $38 cheaper</div></div>
+  </div>
+  <div class="split" style="grid-template-columns:1fr 360px">
+    <div class="card chart"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-weight:600">Offers by week</b>
+      <div class="legend"><span><i style="background:var(--sky)"></i>Booked</span><span><i style="background:var(--sky-s)"></i>No reply yet</span></div></div>
+      <div class="bars">${WEEKS.map(([l,a,b])=>`<div class="col"><span style="font-size:12px;font-weight:600">${a+b}</span><div class="stack" style="height:${(a+b)/max*120}px"><i style="flex:${b};background:var(--sky)"></i><i style="flex:${a};background:var(--sky-s)"></i></div><span class="lbl">${l}</span></div>`).join('')}</div>
+    </div>
+    <div class="card rows"><div class="row"><b style="font-weight:600">Upcoming demos</b><span class="pill b" style="margin-left:auto">3 this week</span></div>
+      ${[['Marcus Chen','Wed, Dec 2','2:30 PM','Sony XM6'],['Sofia Alvarez','Thu, Dec 3','11:00 AM','Sony XM6'],['Aisha Khan','Fri, Dec 4','9:30 AM','Blue Bottle']].map(([n,d,t,g])=>`<div class="row">${av(n)}<div class="grow"><div class="t">${n}</div><div class="s">${d} · ${t}</div></div><span class="pill">${ic('gift',13)} ${g}</span></div>`).join('')}
+    </div>
+  </div>`;
+}
+function tTiers(){
+  return `<div class="mhead"><div><div class="eyebrow">Tiers & gifts</div><h1>Who you want, <em>and what they get.</em></h1><p class="muted" style="margin-top:8px;max-width:520px">Each tier pairs an ideal customer profile with a gift. Higher tiers usually get the nicer gift.</p></div></div>
+  <div class="tiers">${TIERS.map((t,i)=>`
+    <div class="card tier" style="--tc:${TC[i]}">
+      <div class="top"><div><div class="eyebrow">Tier</div><div class="num">${i+1}</div></div><button class="btn line sm" data-edit="${i}">${ic('pencil',15)} Edit</button></div>
+      <div><div style="font-weight:600;font-size:17px">${t.name}</div>
+        <div class="reach" style="margin-top:6px"><div class="track"><div class="fill" style="width:${Math.min(100,t.reach/5)}%"></div></div><span class="muted" style="font-size:12px">${t.reach} people</span></div></div>
+      <div><div class="lbl">Who</div><div class="chips">${t.who.map(w=>`<span class="chip">${w}</span>`).join('')}</div></div>
+      <div class="arrow">receives</div>
+      <div class="giftbox" style="background:${t.gift.bg};color:${t.gift.fg}">${ic(t.gift.ic,28)}<div style="color:var(--ink)"><div style="font-weight:600">${t.gift.name}</div><div class="muted" style="font-size:13px">${money(t.gift.val)} per demo</div></div></div>
+      <div class="tperf"><div><b>${t.perf[0]}</b><span>sent</span></div><div><b>${t.perf[1]}</b><span>booked</span></div><div><b>${t.perf[2]}</b><span>accept rate</span></div></div>
+    </div>`).join('')}
+    ${TIERS.length<3?`<button class="card tier add" data-act="addtier"><div class="plus">${ic('plus')}</div><div style="font-weight:600;color:var(--ink);margin-top:6px">Add tier ${TIERS.length+1}</div><div style="font-size:13px;max-width:210px">A broader audience with a lighter gift works well here.</div></button>`:''}
+  </div>`;
+}
+function tMatches(){
+  const t = TIERS[V.mTier-1];
+  const list = POOL.filter(p=>p.tier===V.mTier && (!V.q || (p.n+p.t+p.c).toLowerCase().includes(V.q.toLowerCase())));
+  const open = list.filter(p=>!V.sent[p.n]);
+  const nSel = open.filter(p=>V.sel[p.n]).length;
+  const allSel = open.length && nSel===open.length;
+  return `<div class="mhead"><div><div class="eyebrow">Matches</div><h1>People <em>ready for a gift.</em></h1></div>
+    <label class="search">${ic('search',16)}<input id="q" placeholder="Search name, title, company" value="${V.q}"></label></div>
+  <div class="toolbar">${TIERS.map((x,i)=>`<button class="chipbtn ${V.mTier===i+1?'on':''}" data-mtier="${i+1}">Tier ${i+1} · ${x.name}</button>`).join('')}
+    <span class="pill b" style="margin-left:auto;height:34px;padding:0 14px">${ic('gift',14)} Each gets ${t.gift.name} · ${money(t.gift.val)}</span></div>
+  <div class="card table">
+    <div class="tr th m-cols"><button class="check ${allSel?'on':''}" data-selall>${allSel?ic('check'):''}</button><span>Person</span><span>Company</span><span>Fit</span><span></span></div>
+    ${list.length?list.map(p=>{const s=V.sent[p.n],on=V.sel[p.n]&&!s;return `<div class="tr m-cols ${on?'sel':''}">
+      ${s?'<span></span>':`<button class="check ${on?'on':''}" data-pick="${p.n}">${on?ic('check'):''}</button>`}
+      <div class="who">${av(p.n)}<div style="min-width:0"><div class="nm">${p.n}</div><div class="sb">${p.t}</div></div></div>
+      <span>${p.c}</span>
+      <div class="score"><div class="track"><div class="fill" style="width:${p.s}%"></div></div><b style="font-size:13px;font-weight:600">${p.s}%</b></div>
+      <div style="text-align:right">${s?`<span class="sent">${ic('check',16)} Sent</span>`:`<button class="btn line sm" data-send="${p.n}">Send gift</button>`}</div>
+    </div>`}).join(''):`<div class="tr" style="justify-content:center;color:var(--muted);padding:32px">No one matches "${V.q}".</div>`}
+  </div>
+  ${nSel?`<div class="bulk"><b style="font-weight:500">${nSel} selected</b><span class="muted" style="color:#bdb5aa">${money(nSel*t.gift.val)} if all accept</span><span class="sp"></span><button class="btn ghost sm" style="color:#bdb5aa" data-clear>Clear</button><button class="btn sky sm" data-sendsel>${ic('send',15)} Send ${nSel} gifts</button></div>`:''}`;
+}
+function tSent(){
+  const tabs=[['all','All'],['active','In progress'],['done','Completed']];
+  const list = PAST.filter(p=>V.sFilter==='all'||(V.sFilter==='done'?p.st===3:p.st>0&&p.st<3));
+  return `<div class="mhead"><div><div class="eyebrow">Sent gifts</div><h1>Every gift, <em>and where it stands.</em></h1></div></div>
+  <div class="toolbar">${tabs.map(([k,l])=>`<button class="chipbtn ${V.sFilter===k?'on':''}" data-sfilter="${k}">${l}</button>`).join('')}</div>
+  <div class="card table">
+    <div class="tr th s-cols"><span>Person</span><span>Gift</span><span>Sent</span><span>Progress</span><span>Status</span></div>
+    ${list.map(p=>`<div class="tr s-cols">
+      <div class="who">${av(p.who)}<div style="min-width:0"><div class="nm">${p.who}</div><div class="sb">${p.role}</div></div></div>
+      <div><div>${p.gift}</div><div class="muted" style="font-size:12px">Tier ${p.t}</div></div>
+      <span class="muted">${p.date}</span>
+      <div class="progress">${['Sent','Accepted','Demo','Shipped'].map((s,i)=>`<i class="${p.st===0?'':i<=p.st?(p.st===3?'g':'on'):''}" title="${s}"></i>`).join('')}</div>
+      <div><span class="pill ${p.st===3?'g':p.st===2?'b':p.st===1?'a':'r'}">${p.label}</span></div>
+    </div>`).join('')}
+  </div>`;
+}
+
+/* ================= overlays ================= */
+function bookModal(){
+  const o = OFFERS.find(x=>x.id===V.booking); if(!o) return '';
+  const times = DAYS[V.day][2];
+  return `<div class="scrim" data-close><div class="modal" data-stop>
+    <div class="mtop"><div class="thumb" style="background:${o.bg};color:${o.fg};width:56px;height:56px">${ic(o.ic,28)}</div>
+      <div style="flex:1"><div class="muted" style="font-size:13px">${o.co} · ${o.min} min video call</div><h2 style="font-size:26px">Book your demo</h2></div>
+      <button class="btn ghost icon" data-close>${ic('x')}</button></div>
+    <div class="mbody">
+      <div class="eyebrow">Pick a day</div>
+      <div class="days">${DAYS.map((d,i)=>`<button class="day ${V.day===i?'on':''}" data-day="${i}" ${d[2].length?'':'disabled'}><span>${d[0]}</span><b>${d[1]}</b></button>`).join('')}</div>
+      <div class="eyebrow" style="margin-bottom:10px">Pick a time · Pacific</div>
+      <div class="times">${times.map(t=>`<button class="time ${V.time===t?'on':''}" data-time="${t}">${t}</button>`).join('')}</div>
+      <p class="muted" style="font-size:13px;margin-top:20px;display:flex;gap:8px">${ic('truck',16)} Your ${o.item} ships to San Francisco within 3 days of the call.</p>
+    </div>
+    <div class="mfoot"><span class="muted" style="font-size:13px">${V.time?`${DAYS[V.day][0]} ${DAYS[V.day][1]} · ${V.time}`:'Choose a time to continue'}</span>
+      <div style="display:flex;gap:8px"><button class="btn line" data-close>Cancel</button><button class="btn sky" data-confirm="${o.id}" ${V.time?'':'disabled style="opacity:.5;cursor:not-allowed"'}>Confirm demo</button></div></div>
+  </div></div>`;
+}
+function tierDrawer(){
+  if(V.editTier===null) return '';
+  const d = V.draft, i = V.editTier;
+  const reach = Math.max(12, 900 - d.who.length*95);
+  return `<div class="drawer-scrim" data-close></div><aside class="drawer">
+    <header><div><div class="eyebrow">Tier ${i+1}</div><h2 style="font-size:26px">${TIERS[i]?'Edit tier':'New tier'}</h2></div><button class="btn ghost icon" data-close>${ic('x',20)}</button></header>
+    <div class="dbody">
+      <div class="livereach">${ic('users',22)}<div style="flex:1"><b>${reach}</b> <span class="muted">people match right now</span></div><span class="muted" style="font-size:12px">Updates as you edit</span></div>
+      <div class="field"><label>Tier name</label><input id="tname" value="${d.name}"></div>
+      ${Object.entries(OPT).map(([k,vals])=>`<div><h4>${k}</h4><div class="chips">${vals.map(v=>`<button class="chip ${d.who.includes(v)?'on':''}" data-chip="${v}">${v}</button>`).join('')}</div></div>`).join('')}
+      <div><h4>${ic('gift',16)} Gift</h4>
+        <div style="display:flex;gap:12px;align-items:center">
+          <label class="thumb" style="width:64px;height:64px;border:1.5px dashed var(--line2);color:var(--muted);cursor:pointer">${ic('photo-plus',24)}</label>
+          <div class="field" style="flex:1"><input value="${d.gift.name}" placeholder="Gift name"></div>
+          <div class="field" style="width:100px"><input value="$${d.gift.val}"></div>
+        </div></div>
+    </div>
+    <footer>${TIERS[i]&&i===TIERS.length-1?`<button class="btn ghost sm" style="color:var(--rose)" data-rmtier>${ic('trash',15)} Remove tier</button>`:''}<span style="flex:1"></span><button class="btn line" data-close>Cancel</button><button class="btn dark" data-savetier>Save tier</button></footer>
+  </aside>`;
+}
+
+/* ================= render & events ================= */
+function render(){
+  document.querySelectorAll('#side button').forEach(b=>b.classList.toggle('on',b.dataset.s===V.side));
+  document.querySelectorAll('#stage button').forEach(b=>b.classList.toggle('on',b.dataset.g===V.stage));
+  document.getElementById('root').innerHTML = V.stage==='auth'?auth():V.side==='people'?people():teams();
+  document.getElementById('overlay').innerHTML = (V.booking?bookModal():'') + (V.editTier!==null?tierDrawer():'');
+}
+let toastTimer;
+function toast(msg, undo){
+  document.querySelector('.toast')?.remove(); clearTimeout(toastTimer);
+  const t=document.createElement('div'); t.className='toast';
+  t.innerHTML=ic('circle-check')+`<span>${msg}</span>`+(undo?'<button>Undo</button>':'');
+  if(undo) t.querySelector('button').onclick=()=>{undo();t.remove();render()};
+  document.body.appendChild(t); toastTimer=setTimeout(()=>t.remove(),3500);
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-stop]') && !e.target.closest('[data-close]:not(.scrim)')) {
+    // clicks inside modal fall through to their own handlers below
+  }
+  const el=e.target.closest('button,a,[data-close]'); if(!el) return;
+  if(el.classList.contains('scrim') && e.target!==el) return;
+  const d=el.dataset;
+  if(d.s){V.side=d.s;V.stage='auth'}
+  else if(d.g){V.stage=d.g}
+  else if(d.act==='signin'){V.stage='app'}
+  else if(d.act==='signout'){V.stage='auth'}
+  else if(d.act==='swap'){V.side=V.side==='people'?'teams':'people'}
+  else if(d.act==='addtier'){V.editTier=TIERS.length;V.draft={name:'Early-career PMs',who:['Product','Individual contributor'],gift:{name:'Notebook + pen set',val:35}}}
+  else if(d.ptab){V.pTab=d.ptab}
+  else if(d.ttab){V.tTab=d.ttab}
+  else if(d.filter){V.filter=d.filter}
+  else if(d.sfilter){V.sFilter=d.sfilter}
+  else if(d.pref){V.prefs[d.pref]^=1}
+  else if('tog' in d){el.classList.toggle('on');return}
+  else if(d.book){V.booking=+d.book;V.day=1;V.time=null}
+  else if(d.day){V.day=+d.day;V.time=null}
+  else if(d.time){V.time=d.time}
+  else if(d.pass){const i=OFFERS.findIndex(o=>o.id===+d.pass),[o]=OFFERS.splice(i,1);toast(`Passed on ${o.item}`,()=>OFFERS.splice(i,0,o))}
+  else if(d.confirm){if(!V.time)return;const o=OFFERS.find(x=>x.id===+d.confirm);HIST.unshift({co:o.co,item:o.item,val:o.val,date:`${DAYS[V.day][0]} ${DAYS[V.day][1]}`,step:0,ic:o.ic,bg:o.bg,fg:o.fg});OFFERS.splice(OFFERS.indexOf(o),1);toast(`Demo booked for ${DAYS[V.day][0]} at ${V.time}. Invite sent to your email.`);V.booking=null}
+  else if(d.edit){V.editTier=+d.edit;const t=TIERS[V.editTier];V.draft={name:t.name,who:[...t.who],gift:{...t.gift}}}
+  else if(d.chip){const w=V.draft.who,ix=w.indexOf(d.chip);ix>-1?w.splice(ix,1):w.push(d.chip);const n=document.getElementById('tname');if(n)V.draft.name=n.value}
+  else if('savetier' in d){const n=document.getElementById('tname');V.draft.name=n?n.value:V.draft.name;const i=V.editTier;
+    if(TIERS[i]){Object.assign(TIERS[i],{name:V.draft.name,who:V.draft.who})}else{TIERS.push({name:V.draft.name,who:V.draft.who,reach:Math.max(12,900-V.draft.who.length*95),gift:{name:V.draft.gift.name,val:V.draft.gift.val,ic:'notebook',bg:'#DCEFE2',fg:'#2F7A4F'},perf:[0,0,'—']});POOL.push({n:'Tom Reyes',t:'Associate PM',c:'Pied Piper',tier:3,s:74},{n:'Grace Park',t:'Product Analyst',c:'Soylent',tier:3,s:70})}
+    toast(`Tier ${i+1} saved`);V.editTier=null}
+  else if('rmtier' in d){TIERS.pop();toast('Tier removed');V.editTier=null}
+  else if(d.mtier){V.mTier=+d.mtier;V.sel={}}
+  else if(d.pick){V.sel[d.pick]=!V.sel[d.pick]}
+  else if('selall' in d){const open=POOL.filter(p=>p.tier===V.mTier&&!V.sent[p.n]);const all=open.every(p=>V.sel[p.n]);open.forEach(p=>V.sel[p.n]=!all)}
+  else if('clear' in d){V.sel={}}
+  else if('sendsel' in d){const names=Object.keys(V.sel).filter(k=>V.sel[k]&&!V.sent[k]);names.forEach(n=>V.sent[n]=1);V.sel={};toast(`${names.length} gift offers sent`,()=>names.forEach(n=>delete V.sent[n]))}
+  else if(d.send){V.sent[d.send]=1;toast(`Gift offer sent to ${d.send}`,()=>delete V.sent[d.send])}
+  else if(d.toast){toast(d.toast);return}
+  else if('close' in d){V.booking=null;V.editTier=null}
+  else return;
+  render();
+});
+document.addEventListener('input',e=>{if(e.target.id==='q'){V.q=e.target.value;const pos=e.target.selectionStart;render();const q=document.getElementById('q');q.focus();q.setSelectionRange(pos,pos)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(V.booking||V.editTier!==null)){V.booking=null;V.editTier=null;render()}});
+render();
+</script>
+</body>
+</html>

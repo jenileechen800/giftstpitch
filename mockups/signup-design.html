@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>giftspitch · Sign-up design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F2EB;--card:#FFFDF9;--ink:#1A1714;--muted:#6B645C;--faint:#A39B91;--line:rgba(26,23,20,.10);--line2:rgba(26,23,20,.18);
+--sky:#4BA3E3;--sky-d:#1F6FAE;--sky-s:#E2F0FB;--sky-panel:#CFE6F8;--violet:#7A5AF8;--violet-s:#ECE7FE;--green:#2F7A4F;--green-s:#DCEFE2;--rose:#C2416B;--amber:#9A6A12;--amber-s:#F7EACB;
+--serif:"Fraunces",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}
+a{color:inherit}
+.muted{color:var(--muted)}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-3px}
+.shell{display:grid;grid-template-columns:minmax(380px,46%) 1fr;min-height:100vh}
+/* art pane */
+.art{position:relative;overflow:hidden;padding:44px 52px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;transition:background .3s,color .3s}
+.art.people{background:var(--sky-panel);color:var(--ink)}
+.art.teams{background:var(--ink);color:var(--bg)}
+.ring{position:absolute;border-radius:50%;border:1px solid currentColor;opacity:.14;pointer-events:none}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:24px;letter-spacing:-.02em;text-decoration:none}
+.logo b{width:30px;height:30px;border-radius:9px;background:var(--ink);color:var(--bg);display:grid;place-items:center}
+.teams .logo b{background:var(--sky);color:#fff}
+.art h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.2vw,52px);line-height:1.04;letter-spacing:-.02em;margin:48px 0 16px}
+.art h1 em{font-style:italic;color:var(--sky-d)}.teams h1 em{color:var(--sky)}
+.art p.lead{max-width:420px;opacity:.78;font-size:16px}
+.perks{list-style:none;padding:0;display:grid;gap:12px;position:relative}
+.perks li{display:flex;gap:12px;align-items:flex-start;font-size:14px}
+.perks .dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.55);flex:none}
+.teams .perks .dot{background:rgba(255,255,255,.12)}
+.perks b{display:block;font-weight:600}.perks span{opacity:.72}
+/* form pane */
+.pane{display:flex;flex-direction:column;padding:28px 48px 40px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.seg{display:inline-flex;background:rgba(26,23,20,.06);border-radius:999px;padding:4px}
+.seg button{height:34px;padding:0 16px;border-radius:999px;font-size:13.5px;font-weight:500;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.top .signin{font-size:13.5px;color:var(--muted)}.top .signin a{color:var(--sky-d);font-weight:500;text-decoration:none}
+.wrap{width:100%;max-width:480px;margin:auto;padding-top:32px}
+.steps{display:flex;gap:8px;margin-bottom:26px}
+.steps div{flex:1}
+.steps i{display:block;height:4px;border-radius:2px;background:var(--line2);margin-bottom:8px;transition:.25s}
+.steps .on i{background:var(--sky)}.steps .now i{background:var(--ink)}
+.steps small{font-size:12px;color:var(--faint);font-weight:500}.steps .on small,.steps .now small{color:var(--ink)}
+h2{font-family:var(--serif);font-weight:400;font-size:32px;letter-spacing:-.02em;line-height:1.12}
+.sub{color:var(--muted);margin:8px 0 24px}
+.stack{display:grid;gap:16px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field label,.lbl{display:block;font-size:13px;font-weight:500;margin-bottom:6px}
+.lbl small{font-weight:400;color:var(--muted)}
+.field input,.field select{width:100%;height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line2);background:#fff;outline:none;transition:.15s}
+.field input:focus,.field select:focus{border-color:var(--sky);box-shadow:0 0 0 4px var(--sky-s)}
+.field.bad input,.field.bad select{border-color:var(--rose)}
+.msg{font-size:12.5px;color:var(--rose);margin-top:6px;display:flex;gap:6px;align-items:center}
+.hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 24px;border-radius:999px;font-weight:500;transition:transform .1s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn.dark{background:var(--ink);color:var(--bg)}.btn.dark:hover{background:#000}
+.btn.sky{background:var(--sky);color:#fff;box-shadow:0 4px 14px rgba(75,163,227,.35)}.btn.sky:hover{background:#3592D6}
+.btn.line{border:1px solid var(--line2);background:var(--card)}.btn.line:hover{border-color:var(--ink)}
+.btn.ghost{color:var(--muted)}.btn.ghost:hover{color:var(--ink)}
+.btn.block{width:100%}
+.or{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--faint);text-transform:uppercase;letter-spacing:.08em}
+.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--card);font-size:13.5px;font-weight:500;color:var(--muted);transition:.12s}
+.chip:hover{color:var(--ink);border-color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.meter{display:flex;gap:4px;margin-top:8px}.meter i{flex:1;height:4px;border-radius:2px;background:var(--line2);transition:.2s}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--muted);cursor:pointer}
+.check .box{width:20px;height:20px;border-radius:6px;border:1px solid var(--line2);background:#fff;display:grid;place-items:center;flex:none;color:transparent;margin-top:1px}
+.check.on .box{background:var(--sky);border-color:var(--sky);color:#fff}
+.tog{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-align:left;width:100%}
+.tog b{display:block;font-size:14px;font-weight:600}.tog span{font-size:12.5px;color:var(--muted)}
+.sw{width:40px;height:24px;border-radius:12px;background:var(--line2);position:relative;flex:none;transition:.2s}
+.sw:after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tog.on .sw{background:var(--sky)}.tog.on .sw:after{left:19px}
+.preview{border:1px dashed var(--line2);border-radius:14px;padding:14px 16px;background:var(--sky-s)}
+.preview .eyebrow,.eyebrow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--sky-d);font-weight:600}
+.preview p{margin-top:4px;font-size:14px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:28px;gap:12px}
+.fine{font-size:12.5px;color:var(--muted);margin-top:18px;text-align:center}
+.fine a{color:var(--ink);font-weight:500}
+.gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gift{border:1px solid var(--line2);border-radius:14px;padding:12px;text-align:left;background:var(--card);transition:.12s;display:grid;gap:6px}
+.gift:hover{border-color:var(--ink)}.gift.on{border-color:var(--sky);box-shadow:0 0 0 3px var(--sky-s)}
+.gift .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center}
+.gift b{font-size:13px;font-weight:600;line-height:1.25}.gift span{font-size:12px;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--sky);height:28px}
+.big{font-family:var(--serif);font-size:34px;letter-spacing:-.02em}
+.reach{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;background:var(--sky-s);color:var(--sky-d);font-size:14px}
+.reach b{font-family:var(--serif);font-size:24px;font-weight:500;color:var(--ink)}
+.done{text-align:center;padding-top:8px}
+.done .seal{width:64px;height:64px;border-radius:50%;background:var(--green-s);color:var(--green);display:grid;place-items:center;margin:0 auto 18px}
+.done .seal svg{width:30px;height:30px}
+.sum{margin:24px 0;text-align:left;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+.sum div{display:flex;justify-content:space-between;gap:16px;padding:12px 16px;font-size:14px}
+.sum div+div{border-top:1px solid var(--line)}.sum span{color:var(--muted)}.sum b{font-weight:500;text-align:right}
+.gcard{position:absolute;background:var(--card);color:var(--ink);border-radius:18px;padding:16px;width:210px;box-shadow:0 18px 40px rgba(26,23,20,.16)}
+.gcard .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;margin-bottom:10px}
+.gcard small{color:var(--muted);font-size:12px;display:block}
+.pill{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:500;padding:3px 10px;border-radius:999px;background:var(--green-s);color:var(--green);margin-top:10px}
+.cards{position:relative;height:150px}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.art{padding:28px 24px;gap:20px}.art h1{margin:24px 0 12px;font-size:34px}.cards,.perks{display:none}.pane{padding:22px 20px 36px}.row2{grid-template-columns:1fr}.gifts{grid-template-columns:1fr}.wrap{padding-top:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="art people" id="art"></aside>
+  <main class="pane">
+    <div class="top">
+      <div class="seg" role="tablist" aria-label="Account type">
+        <button data-side="people" role="tab" id="tab-people"></button>
+        <button data-side="teams" role="tab" id="tab-teams"></button>
+      </div>
+      <div class="signin">Already have an account? <a href="#" data-act="signin">Sign in</a></div>
+    </div>
+    <div class="wrap" id="form" aria-live="polite"></div>
+  </main>
+</div>
+
+<script>
+const IC = {
+  check:'<path d="M5 12l5 5L20 7"/>', right:'<path d="M5 12h14M13 6l6 6-6 6"/>', left:'<path d="M19 12H5M11 18l-6-6 6-6"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>', bldg:'<path d="M4 21V5l8-2v18M12 9h8v12M3 21h18M7 9h2M7 13h2M7 17h2M15 13h2M15 17h2"/>',
+  gift:'<rect x="3" y="8" width="18" height="4"/><path d="M12 8v13M5 12v9h14v-9M8 8a2.5 2.5 0 110-5c2 0 4 2 4 5 0-3 2-5 4-5a2.5 2.5 0 110 5"/>',
+  shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>', alert:'<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', g:'<path d="M21 12.2c0-.6-.1-1.2-.2-1.7H12v3.3h5a4.3 4.3 0 01-1.9 2.8v2.3h3c1.8-1.6 2.9-4 2.9-6.7zM12 22c2.5 0 4.6-.8 6.1-2.3l-3-2.3c-.8.6-1.9.9-3.1.9-2.4 0-4.4-1.6-5.100-3.800H3.800v2.400A10 10 0 0012 22zM6.900 14.500a6 6 0 010-3.800V8.300H3.800a10 10 0 000 9z"/>',
+  key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>', headphones:'<path d="M4 15v-3a8 8 0 0116 0v3M4 15h3v5H5a1 1 0 01-1-1zM20 15h-3v5h2a1 1 0 001-1z"/>',
+  coffee:'<path d="M5 8h12v6a5 5 0 01-5 5H10a5 5 0 01-5-5zM17 10h2a2 2 0 010 4h-2M8 3v2M12 3v2"/>', book:'<path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h11"/>'
+};
+const ic = (n,s)=>`<svg class="i" viewBox="0 0 24 24" ${s?`style="width:${s}px;height:${s}px"`:''} aria-hidden="true">${IC[n]}</svg>`;
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const OPT = {
+  fn:['Product','Engineering','Marketing','Sales','Design','Operations','Finance','Other'],
+  sen:['Individual contributor','Manager','Director','VP','C-level'],
+  size:['1-50','51-200','201-1,000','1,001-5,000','5,000+'],
+  ind:['SaaS','Fintech','Healthcare','Retail','Security','Media','Other'],
+  geo:['North America','Europe','Asia-Pacific','Latin America','Middle East & Africa'],
+  prefs:['Tech','Coffee','Books','Outdoors','Home','Wellness'],
+  who:['Product','Engineering','Marketing','Director','VP','Manager','SaaS','Fintech','North America','Europe']
+};
+const GIFTS=[{n:'Sony WH-1000XM6',v:349,i:'headphones',bg:'#E2F0FB',fg:'#1F6FAE'},{n:'Blue Bottle, 3 months',v:75,i:'coffee',bg:'#ECE7FE',fg:'#7A5AF8'},{n:'Kindle Paperwhite',v:160,i:'book',bg:'#DCEFE2',fg:'#2F7A4F'}];
+const FREE=/@(gmail|yahoo|outlook|hotmail|icloud|proton|aol)\./i;
+const EMAIL=/^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+const LABELS={people:['Account','About you','Privacy','Verify'],teams:['Account','Company','Verify']};
+const dom=s=>String(s||'').trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').split(/[\/?#]/)[0];
+const root=d=>{const p=d.split('.');return(p.length>2&&['co','com','org','net','ac','gov'].includes(p[p.length-2])&&p[p.length-1].length===2)?p.slice(-3).join('.'):p.slice(-2).join('.')};
+const emailDom=()=>dom((S[S.side].email.split('@')[1])||'');
+const domainMatch=()=>{const e=emailDom(),w=dom(S[S.side].site);return !!e&&!!w&&root(e)===root(w)};
+const domNote=()=>{const w=dom(S[S.side].site);if(!w)return '';return domainMatch()?`<div class="hint" style="color:var(--green)">${ic('check',14)} Matches your email domain (${esc(emailDom())}).</div>`:`<div class="hint" style="color:var(--amber)">${ic('alert',14)} Your email uses <b>${esc(emailDom())}</b>, but this website is <b>${esc(w)}</b>. You can continue and we'll review it.</div>`};
+
+const S={side:'people',step:0,done:false,err:{},
+  people:{name:'',email:'',pw:'',terms:false,title:'',company:'',site:'',emailOffers:true,visible:true,textOffers:false,phone:'',code:''},
+  teams:{name:'',email:'',pw:'',terms:false,company:'',site:'',invites:'',code:''}};
+
+/* ---------- art pane ---------- */
+function art(){
+  const p=S.side==='people';
+  document.getElementById('art').className='art '+S.side;
+  document.getElementById('art').innerHTML=`
+  <div class="ring" style="width:520px;height:520px;right:-190px;top:-170px"></div>
+  <div class="ring" style="width:340px;height:340px;right:-100px;top:-80px"></div>
+  <div style="position:relative"><a class="logo" href="#"><b>${ic('gift')}</b>giftspitch</a>
+    <h1>${p?'Give 30 minutes.<br><em>Get a real gift.</em>':'Gifts that book<br><em>the right meetings.</em>'}</h1>
+    <p class="lead">${p?'Create a free profile once. Companies that fit you send offers, and you only book the demos you want.':'Create your account in about two minutes. Budget, ICP tiers and gifts come next in setup.'}</p></div>
+  <div class="cards" aria-hidden="true">${p?
+    `<div class="gcard" style="left:0;top:30px;transform:rotate(-5deg)"><div class="ic" style="background:#ECE7FE;color:#7A5AF8">${ic('book')}</div><b>Kindle Paperwhite</b><small>Lattice Cloud · 25 min</small></div>
+     <div class="gcard" style="left:170px;top:0;transform:rotate(4deg)"><div class="ic" style="background:#E2F0FB;color:#1F6FAE">${ic('headphones')}</div><b>Sony WH-1000XM6</b><small>Northwind · 30 min</small><span class="pill">${ic('check',13)} Booked Tue 10 AM</span></div>`:
+    `<div class="gcard" style="left:0;top:10px;width:250px"><div class="eyebrow" style="color:var(--muted)">Avg. accept rate</div><div class="big">58%</div><small style="color:var(--green)">vs. 3% cold email</small></div>
+     <div class="gcard" style="left:220px;top:50px;transform:rotate(3deg);width:220px"><b style="font-size:13px">Daniel Wu accepted</b><small>Tue 10 AM · Sony XM6</small></div>`}</div>
+  <ul class="perks">${(p?[['shield','Your email stays private','Companies see your job title and company, never your contact details until you book.'],['clock','Short demos, real gifts','Most are 20-30 minutes. The gift ships after you attend.'],['check','No spam, ever','Pause offers or delete your profile any time.']]
+    :[['user','Only people who fit','Target by function, seniority, company size, industry and region.'],['gift','Pay when it ships','Budget is only spent after a prospect attends the demo.'],['check','Free to set up','Up to three ICP tiers on every plan.']]).map(x=>`<li><span class="dot">${ic(x[0],16)}</span><div><b>${x[1]}</b><span>${x[2]}</span></div></li>`).join('')}</ul>`;
+  document.getElementById('tab-people').innerHTML=ic('user',16)+' For people';
+  document.getElementById('tab-teams').innerHTML=ic('bldg',16)+' For teams';
+  for(const s of ['people','teams']){const b=document.getElementById('tab-'+s);b.className=S.side===s?'on':'';b.setAttribute('aria-selected',S.side===s)}
+}
+
+/* ---------- helpers ---------- */
+const get=(p)=>S[S.side][p];
+const err=(k)=>S.err[k]?`<div class="msg">${ic('alert',14)} ${S.err[k]}</div>`:'';
+const field=(k,label,type,ph,extra='')=>`<div class="field ${S.err[k]?'bad':''}"><label for="f-${k}">${label}</label><input id="f-${k}" data-k="${k}" type="${type}" placeholder="${ph}" value="${esc(get(k))}" autocomplete="${{email:'email',pw:'new-password',name:'name',phone:'tel'}[k]||'off'}">${err(k)}${extra}</div>`;
+const sel=(k,label,opts,ph)=>`<div class="field ${S.err[k]?'bad':''}"><label for="f-${k}">${label}</label><select id="f-${k}" data-k="${k}"><option value="">${ph}</option>${opts.map(o=>`<option ${get(k)===o?'selected':''}>${o}</option>`).join('')}</select>${err(k)}</div>`;
+const chips=(k,opts,multi)=>`<div class="chips" role="group">${opts.map(o=>{const on=multi?get(k).includes(o):get(k)===o;return `<button type="button" class="chip ${on?'on':''}" data-chip="${k}" data-v="${esc(o)}" data-multi="${multi?1:0}" aria-pressed="${on}">${o}</button>`}).join('')}</div>`;
+const group=(k,label,opts,multi,hint)=>`<div><div class="lbl">${label}${hint?` <small>${hint}</small>`:''}</div>${chips(k,opts,multi)}${err(k)}</div>`;
+const toggle=(k,t,d)=>`<button type="button" class="tog ${get(k)?'on':''}" data-tog="${k}" role="switch" aria-checked="${get(k)}"><div><b>${t}</b><span>${d}</span></div><i class="sw"></i></button>`;
+const sso=()=>`<button type="button" class="btn line block" data-act="sso">${ic(S.side==='people'?'g':'key')} ${S.side==='people'?'Continue with Google':'Continue with SSO'}</button><div class="or">or with email</div>`;
+
+function strength(pw){let s=0;if(pw.length>=8)s++;if(pw.length>=12)s++;if(/[A-Z]/.test(pw)&&/[a-z]/.test(pw))s++;if(/\d/.test(pw)&&/[^A-Za-z0-9]/.test(pw))s++;return pw?Math.max(1,s):0}
+const meterHtml=(pw)=>{const s=strength(pw),c=['','#C2416B','#C98A1B','#4BA3E3','#2F7A4F'][s];return `<div class="meter" id="meter">${[1,2,3,4].map(n=>`<i style="background:${n<=s?c:''}"></i>`).join('')}</div><div class="hint" id="mtxt">${['At least 8 characters.','Too short or simple.','Okay, make it longer.','Good.','Strong.'][s]}</div>`};
+
+/* ---------- steps ---------- */
+function steps(){
+  const L=LABELS[S.side];
+  return `<div class="steps" aria-label="Progress">${L.map((l,i)=>`<div class="${S.done||i<S.step?'on':i===S.step?'now':''}"><i></i><small>${i+1}. ${l}</small></div>`).join('')}</div>`;
+}
+const nav=(last,label)=>`<div class="nav">${S.step>0?`<button type="button" class="btn ghost" data-act="back">${ic('left')} Back</button>`:'<span></span>'}<button type="button" class="btn ${S.side==='people'?'sky':'dark'}" data-act="next">${label||'Continue'} ${ic(last?'check':'right')}</button></div>`;
+
+function view(){
+  const p=S.side==='people',s=S.step;
+  if(S.done) return doneView();
+  if(s===LABELS[S.side].length-1) return verifyView();
+  let h=steps();
+  if(p&&s===0) h+=`<h2>Create your account</h2><p class="sub">Free for people, always. It takes about a minute.</p><div class="stack">${sso()}
+    ${field('name','Full name','text','Jordan Lee')}${field('email','Email','email','you@company.com','<div class="hint">Use your work email so we can match you to companies.</div>')}
+    <div class="field ${S.err.pw?'bad':''}"><label for="f-pw">Password</label><input id="f-pw" data-k="pw" type="password" placeholder="At least 8 characters" autocomplete="new-password" value="${esc(get('pw'))}">${err('pw')}${meterHtml(get('pw'))}</div>
+    <div><div class="check ${get('terms')?'on':''}" data-tog="terms" role="checkbox" aria-checked="${get('terms')}" tabindex="0"><span class="box">${ic('check',14)}</span><span>I agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</span></div>${err('terms')}</div></div>${nav(false,'Continue')}`;
+  if(p&&s===1) h+=`<h2>Tell us about you</h2><p class="sub">So companies can tell if you're a fit. We check your work email matches your company's website.</p><div class="stack">
+    ${field('title','Job title','text','Senior product manager')}${field('company','Company name','text','Contoso')}
+    ${field('site','Company website','text','contoso.com','<div id="domnote">'+domNote()+'</div>')}</div>${nav()}`;
+  if(p&&s===2) h+=`<h2>Gifts and privacy</h2><p class="sub">Decide who can find you and how we contact you.</p><div class="stack">
+    ${toggle('visible','Show me to companies','Turn off to pause all offers. You can change this any time.')}
+    ${toggle('emailOffers','Email me new offers','Only when a new match arrives, at most weekly.')}
+    ${toggle('textOffers','Text me new offers','A short text when a new match arrives. Reply STOP any time.')}
+    ${get('textOffers')?field('phone','Mobile number','tel','(555) 123-4567','<div class="hint">By turning this on, you agree to receive texts from giftspitch. Message and data rates may apply.</div>'):''}
+    <div class="preview"><div class="eyebrow">What companies see</div><p><b>${esc(get('title')||'Your job title')}</b> at <b>${esc(get('company')||'your company')}</b>.</p><p class="muted" style="font-size:12.5px">Never your name or email until you book a demo.</p></div></div>${nav(true,'Create account')}`;
+  if(!p&&s===0) h+=`<h2>Create your workspace</h2><p class="sub">Start with your own account. You can invite teammates after.</p><div class="stack">${sso()}
+    ${field('name','Your name','text','Maya Patel')}${field('email','Work email','email','maya@yourcompany.com','<div class="hint">We use your email domain to verify your company.</div>')}
+    <div class="field ${S.err.pw?'bad':''}"><label for="f-pw">Password</label><input id="f-pw" data-k="pw" type="password" placeholder="At least 8 characters" autocomplete="new-password" value="${esc(get('pw'))}">${err('pw')}${meterHtml(get('pw'))}</div>
+    <div><div class="check ${get('terms')?'on':''}" data-tog="terms" role="checkbox" aria-checked="${get('terms')}" tabindex="0"><span class="box">${ic('check',14)}</span><span>I agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</span></div>${err('terms')}</div></div>${nav(false,'Continue')}`;
+  if(!p&&s===1) h+=`<h2>About your company</h2><p class="sub">People see your company name on every offer, so make it recognisable.</p><div class="stack">
+    ${field('company','Company name','text','Northwind')}${field('site','Website','text','northwind.com','<div id="domnote">'+domNote()+'</div>')}
+    <div class="field"><label for="f-invites">Invite teammates <small class="muted" style="font-weight:400">(optional)</small></label><input id="f-invites" data-k="invites" type="text" placeholder="ana@northwind.com, sam@northwind.com" value="${esc(get('invites'))}"><div class="hint">Comma-separated. They'll get an email invite when you finish.</div></div></div>${nav(true,'Create workspace')}`;
+  return h;
+}
+
+function verifyView(){
+  const p=S.side==='people',email=get('email'),T=S[S.side];
+  const ok=domainMatch();
+  const dcard=`<div class="preview" style="margin-top:4px;${ok?'':'background:var(--amber-s)'}"><div class="eyebrow" style="${ok?'':'color:var(--amber)'}">${ok?'Domain check':'Company review'}</div><p>${ok?`<b>${esc(emailDom())}</b> matches your website <b>${esc(dom(T.site))}</b>. ${p?'Your company is verified.':`After you verify, ${esc(T.company)} gets a Verified badge on every offer.`}`:`Your email uses <b>${esc(emailDom())}</b> but your website is <b>${esc(dom(T.site))}</b>. Verify your email now. We'll review the company manually (usually within one business day). ${p?"Offers stay hidden and you can't book demos until it's approved.":"Gifts can't be sent until it's approved."}`}</p></div>`;
+  return steps()+`<h2>Check your email</h2><p class="sub">We sent a 6-digit code to <b style="color:var(--ink)">${esc(email)}</b>. Enter it to verify your ${p?'account':'work email'}. It expires in 10 minutes.</p>
+  <div class="stack"><div class="field ${S.err.code?'bad':''}"><label for="f-code">Verification code</label><input id="f-code" data-k="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000" value="${esc(get('code'))}" style="font-size:26px;letter-spacing:.5em;text-align:center;font-family:var(--serif)">${err('code')}<div class="hint">Demo: any 6 digits will work.</div></div>${dcard}
+  <button type="button" class="btn ${p?'sky':'dark'} block" data-act="verify">Verify email ${ic('check')}</button></div>
+  <p class="fine">Didn't get it? <a href="#" data-act="resend">Resend code</a> &nbsp;·&nbsp; <a href="#" data-act="changeemail">Wrong email?</a></p>`;
+}
+
+function doneView(){
+  const p=S.side==='people',d=get('name').split(' ')[0]||'there';
+  if(p){const P=S.people;return `<div class="done"><div class="seal">${ic('check')}</div><h2>You're in, ${esc(d)}</h2>
+    <p class="sub">${domainMatch()?'We found <b style="color:var(--ink)">4 offers</b> that match your profile.':'Your email is verified. Offers appear once we\'ve checked your company.'}</p>
+    <div class="sum"><div><span>Email</span><b>${esc(P.email)} <span style="color:var(--green)">${ic('check',14)} Verified</span></b></div><div><span>Role</span><b>${esc(P.title)+' at '+esc(P.company)}</b></div><div><span>New offers by</span><b>${['Email'].filter(()=>P.emailOffers).concat(P.textOffers?['Text']:[]).join(' + ')||'In-app only'}</b></div><div><span>Visible to companies</span><b>${P.visible?'Yes':'Paused'}</b></div></div>
+    <button class="btn sky block" data-act="finish">See my offers ${ic('right')}</button></div>`}
+  const T=S.teams,inv=T.invites.split(',').map(x=>x.trim()).filter(Boolean).length,ok=domainMatch();
+  return `<div class="done"><div class="seal">${ic('check')}</div><h2>${esc(T.company)} is ready</h2>
+    <p class="sub">${ok?'Your email and company are verified. Next, set your gift budget and ICP tiers.':'Your email is verified. We\'re reviewing your company, and you can set up in the meantime.'}</p>
+    <div class="sum"><div><span>Admin</span><b>${esc(T.email)} <span style="color:var(--green)">${ic('check',14)} Verified</span></b></div><div><span>Company</span><b>${esc(T.company)} · ${esc(dom(T.site))}</b></div><div><span>Company status</span><b style="color:${ok?'var(--green)':'var(--amber)'}">${ok?'Verified domain':'Pending review'}</b></div><div><span>Teammates invited</span><b>${inv}</b></div></div>
+    <button class="btn dark block" data-act="finish">Continue to setup ${ic('right')}</button>${ok?'':'<p class="fine">Offers can be drafted now but are only sent once your company is approved.</p>'}</div>`;
+}
+
+/* ---------- validation ---------- */
+function validate(){
+  const D=get.bind(null),e={},p=S.side==='people',s=S.step;
+  if(s===0){
+    if(!D('name').trim())e.name='Enter your name.';
+    if(!EMAIL.test(D('email').trim()))e.email='Enter a valid email address.';
+    else if(FREE.test(D('email')))e.email=p?'Please use your work email so we can match you.':'Use your work email, not a personal one.';
+    if(D('pw').length<8)e.pw='Use at least 8 characters.';
+    if(!D('terms'))e.terms='Please accept the terms to continue.';
+  }
+  if(p&&s===1){if(!D('title').trim())e.title='Enter your job title.';if(!D('company').trim())e.company='Enter your company name.';if(!/^[\w-]+(\.[\w-]+)+/.test(D('site').trim().replace(/^https?:\/\//,'')))e.site='Enter a valid website, like contoso.com.'}
+  if(!p&&s===1){if(!D('company').trim())e.company='Enter your company name.';if(!/^[\w-]+(\.[\w-]+)+/.test(D('site').trim().replace(/^https?:\/\//,'')))e.site='Enter a valid website, like northwind.com.';}
+  if(p&&s===2&&D('textOffers')&&!/^\+?[\d\s().-]{10,18}$/.test(D('phone').trim()))e.phone='Enter a valid mobile number.';
+  return e;
+}
+
+/* ---------- render & events ---------- */
+function render(keep){
+  art();document.getElementById('form').innerHTML=view();
+  if(!keep)window.scrollTo({top:0,behavior:'smooth'});
+}
+const go=(side)=>{S.side=side;S.step=0;S.done=false;S.err={};history.replaceState(null,'','#'+side+'-signup');render()};
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-side],[data-chip],[data-tog],[data-act]');if(!t)return;
+  if(t.dataset.side)return go(t.dataset.side);
+  if(t.dataset.chip){const k=t.dataset.chip,v=t.dataset.v,o=S[S.side];
+    if(t.dataset.multi==='1')o[k]=o[k].includes(v)?o[k].filter(x=>x!==v):[...o[k],v];else o[k]=o[k]===v?'':v;
+    delete S.err[k];return render(true)}
+  if(t.dataset.tog){const o=S[S.side];o[t.dataset.tog]=!o[t.dataset.tog];delete S.err[t.dataset.tog];return render(true)}
+  const a=t.dataset.act;
+  if(a==='signin'||a==='sso'){e.preventDefault();return toast(a==='sso'?(S.side==='people'?'Google sign-up would open here':'SSO setup would open here'):'Sign-in page would open here')}
+  if(a==='back'){S.step--;S.err={};return render()}
+  if(a==='resend'){e.preventDefault();return toast('New code sent to '+get('email'))}
+  if(a==='changeemail'){e.preventDefault();S.step=0;S.err={};S[S.side].code='';return render()}
+  if(a==='verify'){if(!/^\d{6}$/.test(get('code'))){S.err={code:'Enter the 6-digit code from your email.'};render(true);const f=document.getElementById('f-code');if(f)f.focus();return}S.err={};S.done=true;return render()}
+    if(a==='finish')return toast('Next: the '+(S.side==='people'?'offers':'setup')+' screen');
+  if(a==='next'){S.err=validate();if(Object.keys(S.err).length){render(true);const f=document.querySelector('.bad input,.bad select');if(f)f.focus();return}
+    S.step++;render()}
+});
+document.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&e.target.matches('.check')){e.preventDefault();e.target.click()}});
+document.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;if(k==='code')e.target.value=e.target.value.replace(/\D/g,'').slice(0,6);S[S.side][k]=e.target.value;
+  if(k==='site'){const n=document.getElementById('domnote');if(n)n.innerHTML=domNote()}
+  if(S.err[k]){delete S.err[k];e.target.closest('.field')?.classList.remove('bad');e.target.closest('.field')?.querySelector('.msg')?.remove()}
+  if(k==='pw'){const m=document.getElementById('meter');if(m){const x=document.createElement('div');x.innerHTML=meterHtml(e.target.value);m.replaceWith(x.children[0]);document.getElementById('mtxt').replaceWith(x.children[0])}}});
+document.addEventListener('change',e=>{const k=e.target.dataset.k;if(k&&e.target.tagName==='SELECT'){S[S.side][k]=e.target.value;delete S.err[k];render(true)}});
+
+let tt;function toast(m){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');el.style.cssText='position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1A1714;color:#F6F2EB;padding:11px 20px;border-radius:999px;font-size:13.5px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:9';document.body.appendChild(el)}el.textContent=m;el.style.display='block';clearTimeout(tt);tt=setTimeout(()=>el.style.display='none',2400)}
+
+S.side=location.hash.startsWith('#teams')?'teams':'people';
+window.addEventListener('hashchange',()=>{const s=location.hash.startsWith('#teams')?'teams':'people';if(s!==S.side)go(s)});
+render(true);
+</script>
+</body>
+</html>

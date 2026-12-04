@@ -1,0 +1,16 @@
+{
+  "name": "giftspitch",
+  "version": "0.1.0",
+  "private": true,
+  "description": "giftspitch: companies send gifts to the right people in exchange for a product demo.",
+  "type": "module",
+  "scripts": {
+    "dev": "node server/index.js",
+    "start": "node server/index.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "pg": "^8.13.0"
+  }
+}
